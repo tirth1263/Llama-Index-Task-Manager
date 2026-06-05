@@ -12,7 +12,7 @@ This is designed to be easy to read, easy to run, and easy to extend. You can us
 ## Live Links
 
 - Repository: [github.com/tirth1263/Llama-Index-Task-Manager](https://github.com/tirth1263/Llama-Index-Task-Manager)
-- Website: deployment link will be added after publishing
+- Website: [tirth1263.github.io/Llama-Index-Task-Manager](https://tirth1263.github.io/Llama-Index-Task-Manager/)
 
 ## What This Agent Can Do
 
