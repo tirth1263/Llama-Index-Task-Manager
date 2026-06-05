@@ -1,0 +1,30 @@
+[project]
+name = "llama-index-task-manager"
+version = "0.1.0"
+description = "A LlamaIndex ReAct agent starter that helps analyze task duration, estimates, and productivity."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Tirth Rank" }]
+dependencies = [
+    "llama-index-core>=0.12.0",
+    "llama-index-llms-openai-like>=0.3.0",
+    "python-dotenv>=1.0.1",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0.0"]
+
+[project.scripts]
+task-manager-agent = "task_manager_agent.cli:main"
+
+[build-system]
+requires = ["setuptools>=69.0.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

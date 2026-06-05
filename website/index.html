@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta
+      name="description"
+      content="A LlamaIndex ReAct agent starter for task duration, estimation, and productivity analysis with Nebius."
+    >
+    <title>Llama Index Task Manager</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#workspace" aria-label="Llama Index Task Manager home">
+        <span class="brand-mark" aria-hidden="true">LI</span>
+        <span>Llama Index Task Manager</span>
+      </a>
+      <nav class="nav-links" aria-label="Project navigation">
+        <a href="#workflow">Workflow</a>
+        <a href="#tools">Tools</a>
+        <a href="https://github.com/tirth1263/Llama-Index-Task-Manager">GitHub</a>
+      </nav>
+    </header>
+
+    <main>
+      <section id="workspace" class="workspace">
+        <div class="project-copy">
+          <p class="eyebrow">LlamaIndex ReAct Agent + Nebius</p>
+          <h1>Task Management Assistant</h1>
+          <p class="lede">
+            A practical starter agent that turns everyday planning questions into tool-backed
+            answers for durations, estimates, and productivity.
+          </p>
+          <div class="signal-grid" aria-label="Project signals">
+            <div class="signal">
+              <span class="signal-value">3</span>
+              <span class="signal-label">Core tools</span>
+            </div>
+            <div class="signal">
+              <span class="signal-value">ReAct</span>
+              <span class="signal-label">Agent pattern</span>
+            </div>
+            <div class="signal">
+              <span class="signal-value">Qwen3</span>
+              <span class="signal-label">Nebius model</span>
+            </div>
+          </div>
+        </div>
+
+        <section class="assistant-shell" aria-label="Task assistant demo">
+          <div class="mode-row" role="tablist" aria-label="Calculator mode">
+            <button class="mode-button is-active" type="button" role="tab" data-mode="duration">
+              Duration
+            </button>
+            <button class="mode-button" type="button" role="tab" data-mode="estimate">
+              Estimate
+            </button>
+            <button class="mode-button" type="button" role="tab" data-mode="productivity">
+              Productivity
+            </button>
+          </div>
+
+          <div class="assistant-grid">
+            <form id="task-form" class="task-form">
+              <div id="field-grid" class="field-grid"></div>
+              <button class="primary-action" type="submit">Calculate</button>
+            </form>
+
+            <div class="result-panel" aria-live="polite">
+              <p class="panel-kicker">Assistant result</p>
+              <p id="result-text" class="result-text">
+                Duration between 09:00 and 17:00 is 8 hours.
+              </p>
+              <canvas id="assistant-canvas" width="720" height="420" aria-label="Animated productivity dashboard"></canvas>
+            </div>
+          </div>
+
+          <div class="template-row" aria-label="Example queries">
+            <button type="button" class="template-button" data-template="duration">09:00 to 17:00</button>
+            <button type="button" class="template-button" data-template="estimate">3 tasks at 45 min</button>
+            <button type="button" class="template-button" data-template="productivity">8 tasks in 8 hours</button>
+          </div>
+        </section>
+      </section>
+
+      <section id="workflow" class="band">
+        <div class="section-heading">
+          <p class="eyebrow">Agent flow</p>
+          <h2>From question to tool-backed answer</h2>
+        </div>
+        <div class="workflow-grid">
+          <article class="workflow-step">
+            <span class="step-number">01</span>
+            <h3>User request</h3>
+            <p>The assistant receives a planning question in natural language.</p>
+          </article>
+          <article class="workflow-step">
+            <span class="step-number">02</span>
+            <h3>ReAct reasoning</h3>
+            <p>LlamaIndex selects the right custom tool for the calculation.</p>
+          </article>
+          <article class="workflow-step">
+            <span class="step-number">03</span>
+            <h3>Python tool</h3>
+            <p>The deterministic function calculates the duration, estimate, or rate.</p>
+          </article>
+          <article class="workflow-step">
+            <span class="step-number">04</span>
+            <h3>Final answer</h3>
+            <p>Nebius Qwen returns a clear response with assumptions and numbers.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="tools" class="tool-section">
+        <div class="section-heading">
+          <p class="eyebrow">Custom tools</p>
+          <h2>Small functions, useful agent behavior</h2>
+        </div>
+        <div class="tool-grid">
+          <article class="tool-card">
+            <h3>Duration Analysis</h3>
+            <code>calculate_duration(start_time, end_time)</code>
+            <p>Calculates elapsed work time and handles overnight sessions.</p>
+          </article>
+          <article class="tool-card">
+            <h3>Task Estimation</h3>
+            <code>estimate_completion_time(tasks, minutes)</code>
+            <p>Estimates total completion time and optional finish time.</p>
+          </article>
+          <article class="tool-card">
+            <h3>Productivity Tracking</h3>
+            <code>calculate_productivity_rate(tasks, start, end)</code>
+            <p>Returns tasks per hour and average minutes per completed task.</p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>Built with LlamaIndex, Nebius, and Python.</span>
+      <a href="https://github.com/tirth1263/Llama-Index-Task-Manager">View repository</a>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
